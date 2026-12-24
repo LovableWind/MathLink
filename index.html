@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathLink · 公式识别演示</title>
+<link rel="icon" href="demo/favicon.ico">
+<link rel="stylesheet" href="static/katex/katex.min.css">
+<link rel="stylesheet" href="demo/style.css">
+<script defer src="static/katex/katex.min.js"></script>
+<script defer src="demo/samples.js"></script>
+<script defer src="demo/view.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span>∑</span>MathLink</div><span class="demo">DEMO</span>
+  <span class="gap"></span><button id="guide">如何识别自己的图片 <span>↗</span></button>
+</div></header>
+<main>
+ <div class="intro">
+  <h1>从教材里提取公式</h1>
+  <p>选择一张示例，点击原图中的编号，查看、修改或复制对应的 LaTeX。</p>
+ </div>
+ <div class="work">
+  <div class="left">
+   <section class="sheet">
+    <div class="hrow"><h2>原图</h2><span id="page"></span><span class="gap"></span><button id="overlay">隐藏标记</button></div>
+    <div class="paper"><div id="stage"><img id="source" alt=""><div id="boxes"></div></div></div>
+    <div class="legend"><span>行内公式</span><span>独立公式</span><span id="total"></span></div>
+   </section>
+   <nav id="samples" aria-label="切换示例"></nav>
+   <div class="fine">本页使用本地模型预先识别的样例。代码编辑与公式预览在当前浏览器内完成。</div>
+  </div>
+  <div class="right">
+   <div class="hrow"><h2>识别结果</h2><b id="badge"></b><span class="gap"></span><button class="cta" id="all">复制全部</button></div>
+   <div class="tools"><div class="modes" aria-label="复制格式">
+     <button data-mode="raw" aria-pressed="true">LaTeX</button><button data-mode="line" aria-pressed="false">行内 $</button><button data-mode="block" aria-pressed="false">独立 $$</button>
+   </div><label><input type="checkbox" id="display"> 只看独立公式</label></div>
+   <div id="cards"></div>
+  </div>
+ </div>
+</main>
+<template id="card"><article>
+ <div class="hrow"><button class="id"></button><span class="type"></span><span class="gap"></span><button class="reset" hidden>还原</button><button class="copy">复制</button></div>
+ <div class="preview"></div>
+ <textarea spellcheck="false" autocapitalize="none" rows="1"></textarea>
+ <div class="warning"></div>
+</article></template>
+<dialog id="manual">
+ <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+ <h2>识别自己的照片</h2>
+ <p>下载 MathLink 源码，在装有 Python 3.12 的电脑上解压。</p>
+ <ol><li>Windows 双击 <code>Start.cmd</code>。macOS 或 Linux 在项目目录运行 <code>sh start.sh</code>。</li>
+ <li>首次运行会下载依赖和约 200 MB 的模型。工作台打开后，拖入图片或粘贴截图。</li>
+ <li>手机和电脑连入同一可信 Wi-Fi 后，可扫码配对。手机浏览器若无法核对本地证书，请使用配套客户端。</li></ol>
+ <p>照片在电脑上识别。手写、倾斜或紧密排列的公式需要对照原图检查。</p>
+</dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>
