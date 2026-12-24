@@ -1,0 +1,9 @@
+{
+  "id":"mathlink-bridge",
+  "name":"MathLink 拍照输入",
+  "description":"在公式内接收 MathLink 识别结果。Ctrl+Alt+M 开启或关闭。",
+  "version":"0.1.0",
+  "author":"MathLink",
+  "minCoreVersion":"2.10.42",
+  "platforms":["win32","darwin","linux"]
+}
