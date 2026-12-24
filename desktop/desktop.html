@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathLink · 公式工作台</title><link rel="stylesheet" href="/katex/katex.min.css"><link rel="stylesheet" href="/desktop.css">
+<script defer src="/katex/katex.min.js"></script><script defer src="/desktop.js"></script>
+<header><div class="logo"><b>∑</b> MathLink</div><span class="muted">公式工作台</span><div class="spacer"></div><span id="model">正在连接…</span><button id="bridge">连接 Typora</button><button id="exit" title="退出后断开手机并关闭本地服务">退出</button></header>
+<main>
+<aside>
+<section class="pair">
+<div class="row"><h2 id="pairTitle">手机配对</h2><div class="spacer"></div><button id="netOpen" class="link">更换网络</button></div>
+<button id="netCurrent" aria-label="选择网络"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8.5 15.5Q12 12 15.5 15.5"/><circle cx="12" cy="19" r="1"/></svg><span id="netName">正在选择网络…</span><b>⌄</b></button>
+<div id="offline" hidden><p id="why"></p><button id="retry">查看可用网络</button></div>
+<div id="online">
+<div id="wait">
+<div class="tabs platform"><button class="selected" id="iphone">iPhone</button><button id="android">安卓</button></div>
+<p id="guide">打开 iPhone「相机」扫码，用 Safari 打开链接，再输入配对码。</p>
+<img id="qr" alt="配对二维码">
+<div id="code">······</div><div id="count"></div></div>
+<p id="linked" hidden>手机已连接。对准公式拍照，识别结果会自动出现在右侧。</p>
+<button id="renew">刷新配对码</button>
+<details id="faq"><summary>iPhone 扫码后打不开？</summary>
+<p>确认两端在同一个 Wi-Fi，且地址与上面一致。校园网可能不允许设备互相访问。可尝试电脑连接手机热点，再更换网络。</p>
+<p>这个版本使用本地临时证书。如果 Safari 提示连接不安全且无法核实实际证书，请停止，不要输入配对码。可使用已签名的 iOS 客户端，或直接在电脑导入图片。</p></details>
+<details><summary>连接信息</summary><p id="address"></p><p>当前证书 SHA-256</p><code id="finger"></code></details>
+</div></section>
+<section class="history"><div class="row"><small>最近 12 张</small><button id="clear" class="link">清空</button></div><div id="list"></div></section>
+</aside>
+<div class="work">
+<div class="row wrap"><h1 id="title">公式识别</h1><span id="busy"></span><div class="spacer"></div><button id="example">试试图文混排</button><button class="primary" id="upload">＋ 导入图片</button><input id="file" type="file" accept="image/*" hidden></div>
+<div id="empty"><div class="focus">∫</div><h2>拍下公式，或拖入图片</h2><p>含正文的页面选「多公式」，自动跳过说明文字。也可按 Ctrl + V 粘贴截图。</p><button id="demo">选择本地图片</button></div>
+<div id="workspace" hidden>
+<div class="row wrap"><div class="tabs"><button data-mode="tex" class="selected">LaTeX</button><button data-mode="inline">行内 $</button><button data-mode="block">独立 $$</button></div><div class="spacer"></div><label id="hideLabel" hidden><input type="checkbox" id="hideInline"> 只看独立公式</label><button id="all">复制全部</button></div>
+<div class="split">
+<section class="photo"><div class="row"><small>原图</small><div class="spacer"></div><button class="link" id="whole">整图按单式重识别</button></div>
+<div id="stage"><img id="image" draggable="false" alt="收到的原图"><div id="boxes"></div><div id="draw" hidden></div></div>
+<p>点编号定位结果。紫色为行内公式，绿色为独立公式。漏识别时在图上拖出矩形，选区会作为新图片识别。</p></section>
+<div><div id="note"></div><div id="cards"></div></div>
+</div></div></div></main>
+<dialog id="network"><div class="row"><h2>选择电脑网络</h2><div class="spacer"></div><button class="link" id="refresh">重新检测</button></div>
+<p>选择和手机相连的 Wi-Fi。切换后需要重新扫码，已识别的公式会保留。</p>
+<div id="options"></div><p id="netErr"></p><div class="row"><div class="spacer"></div><button id="cancel">取消</button><button id="apply" class="primary">切换网络</button></div></dialog>
+<dialog id="leave"><h2>退出 MathLink？</h2><p>手机连接会断开，工作台中的图片和修改将被清空。</p><div class="row"><div class="spacer"></div><button id="stay">继续使用</button><button id="bye" class="primary">确认退出</button></div></dialog>
+<div id="toast"  role="status" hidden></div>
+<template id="tpl"><section class="card"><div class="row"><b></b><small></small><div class="spacer"></div><button class="copy primary">复制</button></div><div class="render"></div><details class="compare"><summary>查看原图裁片</summary><canvas></canvas></details><textarea spellcheck="false" aria-label="LaTeX 代码"></textarea><div class="warn"></div></section></template>
+</html>
