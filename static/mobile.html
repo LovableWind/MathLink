@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102d28"><title>MathLink</title><link rel="stylesheet" href="mobile.css">
+<script defer src="jsQR.js"></script><script defer src="mobile.js"></script>
+<body><main>
+<header><b>∑</b> MathLink <small id="status">未连接</small></header>
+<section id="scanner" hidden><h1>连接电脑</h1><p>扫描电脑工作台上的配对二维码。</p><button id="scan">扫描二维码</button></section>
+<section id="login" hidden><h1>输入配对码</h1><p id="server"></p>
+<form id="form"><input id="code" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+<button id="connect">连接电脑</button></form>
+<p id="webWarning" hidden>浏览器版无法自动校验证书。请先通过浏览器核对证书 SHA-256 与电脑一致，无法核对时请使用配套 App。</p>
+<button class="quiet" id="rescan" hidden>重新扫描</button></section>
+<div id="camera" hidden><video id="video" autoplay playsinline muted></video><div id="guide"></div></div>
+<section id="capture" hidden>
+<div id="modes"><button id="multi" class="active">多公式</button><button id="one">单公式 · 快速</button></div>
+<p id="tip">对准整组公式，每条会单独生成代码。</p>
+<div class="controls"><button id="album" class="quiet">相册</button><button id="shutter" aria-label="拍照发送"></button><button class="quiet" id="switch">开启相机</button></div>
+<button class="quiet" id="leave">退出连接</button></section>
+<p id="notice" role="status"></p><div id="results"></div>
+<input hidden type="file" id="cameraFile" accept="image/*" capture="environment">
+<input hidden type="file" id="albumFile" accept="image/*">
+</main></body></html>
